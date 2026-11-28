@@ -1,25 +1,29 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request a Demo — Shop360</title><link rel="stylesheet" href="assets/styles.css"></head><body>
 <header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="index.html" aria-label="Shop360 home"><img src="assets/shop360-logo.svg" alt="Shop360"></a>
-<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-<nav class="nav-links" aria-label="Main navigation">
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
+<nav id="main-navigation" class="nav-links" aria-label="Main navigation">
 <a class="" href="index.html">Home</a>
 <a class="" href="features.html">Features</a>
 <a class="" href="industries.html">Industries</a>
 <a class="" href="about.html">About</a>
-<a class="active" href="contact.html">Contact</a>
+<a class="active" aria-current="page" href="contact.html">Contact</a>
 </nav><div class="nav-actions"><a class="btn btn-primary" href="contact.html">Request a Demo <span>↗</span></a></div>
 </div></header><main>
-<section class="page-hero"><div class="container"><span class="eyebrow">Let's talk business</span><h1>See what Shop360 could do <span style="color:var(--blue)">for your business.</span></h1><p class="lead">Tell us a little about your business and what you would like to manage better. Our team will get in touch to discuss a walkthrough.</p></div></section>
-<section class="section"><div class="container contact-grid"><div class="contact-info"><span class="eyebrow" style="color:#d7f09b">Get in touch</span><h2 style="font-size:32px;margin-top:15px">Let's start a conversation.</h2><p>Whether you're exploring Shop360 or want to understand how it could fit your business, we'd be happy to hear from you.</p><div class="contact-detail"><b>Email</b><br>hello@shop360.africa</div><div class="contact-detail"><b>Website</b><br>www.shop360.africa</div><div class="contact-detail"><b>Developed by</b><br>InspireX</div></div>
-<form class="form-card" data-demo-form><h2 style="font-size:27px">Request a demo</h2><p style="color:var(--muted);font-size:14px">Complete the form and we'll help you take the next step.</p><div class="form-grid">
-<div class="field"><label for="name">Your name *</label><input id="name" name="Name" required placeholder="Full name"></div>
-<div class="field"><label for="business">Business name *</label><input id="business" name="Business" required placeholder="Your business"></div>
-<div class="field"><label for="email">Email address *</label><input id="email" name="Email" type="email" required placeholder="you@example.com"></div>
-<div class="field"><label for="phone">Phone number</label><input id="phone" name="Phone" placeholder="+265"></div>
-<div class="field full"><label for="industry">Business type</label><select id="industry" name="Business type"><option value="">Select your business type</option><option>Fashion & clothing</option><option>Footwear</option><option>General retail</option><option>Groceries & supermarket</option><option>Electronics</option><option>Cosmetics & beauty</option><option>Other</option></select></div>
-<div class="field full"><label for="message">What would you like help with?</label><textarea id="message" name="Message" placeholder="Tell us a little about your business and what you want to manage better."></textarea></div>
-</div><button class="btn btn-primary" type="submit">Send demo request ↗</button><p class="form-note">This preview uses your device's email application to prepare the enquiry. Connect a form service or backend before publishing.</p><p id="form-feedback" role="status" style="font-size:12px;color:#567900;margin-top:10px"></p></form>
+<section class="page-hero"><div class="container"><span class="eyebrow">Let's talk business</span><h1>Request a <span style="color:var(--blue)">Shop360 demo.</span></h1><p class="lead">Tell us about your store. We’ll follow up by email to arrange a walkthrough focused on what you need.</p></div></section>
+<section class="section"><div class="container contact-grid"><div class="contact-info"><span class="eyebrow" style="color:#d7f09b">Get in touch</span><h2 style="font-size:32px;margin-top:15px">Let's start a conversation.</h2><p>Whether you're exploring Shop360 or want to understand how it could fit your business, we'd be happy to hear from you.</p><div class="contact-detail"><b>Email</b><br><a href="mailto:hello@shop360.africa">hello@shop360.africa</a></div><div class="contact-detail"><b>Website</b><br><a href="https://www.shop360.africa">www.shop360.africa</a></div><div class="contact-detail"><b>Developed by</b><br>InspireX</div></div>
+<form class="form-card" action="/api/demo-request" method="post" data-demo-form><h2 style="font-size:27px">Request a demo</h2><p style="color:var(--muted);font-size:14px">Name, business and email are required.</p><div class="form-grid">
+<div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" maxlength="100" required placeholder="Full name"></div>
+<div class="field"><label for="business">Business name *</label><input id="business" name="business" autocomplete="organization" maxlength="120" required placeholder="Your business"></div>
+<div class="field"><label for="email">Email address *</label><input id="email" name="email" autocomplete="email" type="email" maxlength="254" required placeholder="you@example.com"></div>
+<div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50" placeholder="+265…"></div>
+<div class="field full"><label for="industry">Business type</label><select id="industry" name="industry"><option value="">Select your business type</option><option>Fashion & clothing</option><option>Footwear</option><option>General retail</option><option>Groceries & supermarket</option><option>Electronics</option><option>Cosmetics & beauty</option><option>Other</option></select></div>
+<div class="field full"><label for="message">What would you like help with?</label><textarea id="message" name="message" maxlength="2000" placeholder="Tell us a little about your business and what you want to manage better."></textarea></div>
+</div><div class="form-honeypot" aria-hidden="true"><label for="website">Leave this blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn btn-primary" type="submit" disabled>Send demo request ↗</button>
+<p class="form-note">We’ll use these details to respond to your request. Please don’t include passwords or payment details.</p>
+<p id="form-feedback" role="status" aria-atomic="true" class="form-feedback"></p>
+<noscript><p>Enable JavaScript to use this form, or email <a href="mailto:hello@shop360.africa">hello@shop360.africa</a>.</p></noscript></form>
 </div></section></main>
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
