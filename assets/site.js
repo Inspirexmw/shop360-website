@@ -1,0 +1,4 @@
+
+document.querySelectorAll('.menu-toggle').forEach(btn=>btn.addEventListener('click',()=>{const nav=document.querySelector('.nav-links');nav.classList.toggle('open');btn.setAttribute('aria-expanded',nav.classList.contains('open')?'true':'false')}));
+document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+document.querySelectorAll('form[data-demo-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);const subject=encodeURIComponent('Shop360 demo request');const body=encodeURIComponent([...data.entries()].map(([k,v])=>`${k}: ${v}`).join('\n'));window.location.href=`mailto:hello@shop360.africa?subject=${subject}&body=${body}`;document.getElementById('form-feedback').textContent='Your email app should open with your request. Please send the email to complete your enquiry.';}));
