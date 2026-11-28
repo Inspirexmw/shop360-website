@@ -46,3 +46,41 @@ if (form) {
     }
   });
 }
+
+const workflow = document.querySelector('[data-workflow]');
+if (workflow) {
+  const list = workflow.querySelector('[data-workflow-tabs]');
+  const tabs = [...list.querySelectorAll('button')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'Explore the retail workflow');
+  tabs.forEach((tab, index) => {
+    tab.setAttribute('role', 'tab');
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', event => {
+      const next = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+  function select(current) {
+    tabs.forEach((tab, index) => {
+      const selected = current === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[index].hidden = !selected;
+    });
+  }
+  select(0);
+  list.hidden = false;
+}

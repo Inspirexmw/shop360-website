@@ -42,3 +42,40 @@
 @media(max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.form-grid{grid-template-columns:minmax(0,1fr)}.form-card,.contact-info{padding:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Browsing and page layout refinements */
+[hidden]{display:none!important}
+.skip-link{position:fixed;z-index:1000;top:12px;left:12px;padding:10px 16px;border-radius:8px;background:#fff;color:var(--blue);font-weight:750;transform:translateY(calc(-100% - 24px))}
+.skip-link:focus{transform:translateY(0)}
+main:focus{outline:none}
+:where(#workflow,.feature-row,.feature-extras){scroll-margin-top:105px}
+.text-link{color:var(--blue);font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.workflow{max-width:1010px;margin-inline:auto;border:1px solid var(--line);border-radius:22px;background:#fff}
+.workflow-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;background:var(--soft);border-radius:21px 21px 0 0;border-bottom:1px solid var(--line)}
+.workflow-tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:9px 7px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);font-size:14px;font-weight:750;cursor:pointer;line-height:1.25}
+.workflow-tabs button:hover{background:#fff}
+.workflow-tabs button[aria-selected="true"]{background:#fff;border-color:#dcd6ff;color:var(--blue);box-shadow:inset 0 -3px var(--green)}
+.workflow-tabs button span{font-size:11px;color:var(--blue);background:#efedff;padding:4px 6px;border-radius:6px}
+.workflow-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px;padding:clamp(20px,4vw,44px);min-height:302px}
+.workflow-panel+.workflow-panel:not([hidden]){border-top:1px solid var(--line)}
+.workflow-copy h3{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:12px 0}
+.workflow-copy p,.workflow-example p,.faq-list p{color:var(--muted)}
+.workflow-example{padding:18px;background:var(--soft);border-radius:16px}
+.workflow-example .mini-row{gap:12px}
+.workflow-example .mini-row:last-child{border-bottom:0}
+.workflow-example p{font-size:12px;margin:10px 0 0}
+.feature-section{padding-top:12px}
+.feature-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:32px;padding:12px;border:1px solid var(--line);background:var(--soft);border-radius:15px}
+.feature-jumps span{padding:0 8px;font-size:13px;font-weight:750;color:var(--muted)}
+.feature-jumps a{padding:10px 12px;border-radius:9px;background:#fff;color:var(--blue);font-size:13px;font-weight:750}
+.feature-jumps a:hover{text-decoration:underline;text-underline-offset:3px}
+.feature-row:nth-of-type(even) .feature-copy{order:2}
+.feature-row:nth-of-type(odd) .feature-copy{order:0}
+.feature-row+.feature-row{border-top:1px solid var(--line)}
+.feature-extras{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.faq-layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(12px,6vw,70px)}
+.faq-list details{border-bottom:1px solid #dbd9e9}
+.faq-list summary{cursor:pointer;padding:17px 0;color:var(--ink);font-weight:750}
+.faq-list summary::marker{color:var(--blue)}
+.faq-list p{margin:0 0 18px}
+@media(max-width:700px){.workflow-panel,.faq-layout{grid-template-columns:minmax(0,1fr)}.workflow-tabs button{gap:4px;flex-direction:column;font-size:12px}.workflow-panel{gap:18px}.feature-row:nth-of-type(n) .feature-copy{order:0}.faq-layout .section-head{margin-bottom:0}}
