@@ -3,7 +3,18 @@ SHOP360 WEBSITE
 The static marketing site includes Home, Features, Industries, About, and Contact.
 For a visual-only local preview, serve the root directory as static files. The
 form needs the Vercel Function at /api/demo-request; use Vercel for full testing.
-The product illustrations contain sample data, not live Shop360 screenshots.
+Homepage product screenshots are from an isolated local Shop360 instance
+(Inspirexmw/Shop360 at 867f4cc440f4708dac45493cd5837dcccdc7d7b6), with
+synthetic inventory, sales and cashbook data. No customer records are shown.
+The hero uses a crop of that dashboard. Product illustrations elsewhere on
+this site remain illustrative.
+
+Homepage photograph (Dar es Salaam, Tanzania):
+https://unsplash.com/photos/a-woman-sitting-at-a-counter-in-a-store-EOkN2pRjFsg
+https://unsplash.com/license
+For review only until InspireX confirms model/marketing rights or supplies a
+cleared replacement. The photograph does not depict a Shop360 customer or
+endorsement. Do not replace that context with a customer or Malawi caption.
 
 On the shop360-website Vercel project, set RESEND_API_KEY to a sending-only Resend
 key and RESEND_FROM_EMAIL to a sender on a verified Resend domain (for example,

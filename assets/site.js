@@ -53,7 +53,6 @@ if (workflow) {
   const tabs = [...list.querySelectorAll('button')];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   list.setAttribute('role', 'tablist');
-  list.setAttribute('aria-label', 'Explore the retail workflow');
   tabs.forEach((tab, index) => {
     tab.setAttribute('role', 'tab');
     panels[index].setAttribute('role', 'tabpanel');
