@@ -77,7 +77,11 @@
 <section class="section home-industries" aria-labelledby="home-industries-title">
   <div class="container">
     <div class="editorial-heading"><div><span class="eyebrow">Industries</span><h2 id="home-industries-title">Different shops.<br>Shared essentials.</h2></div><p class="lead">Whatever you sell, start with the basics: know what’s on the shelf and what’s moving through the till.</p></div>
-    <ul class="industry-previews">
+    <div class="industry-carousel-controls" aria-label="Industry carousel controls">
+      <button class="industry-carousel-button" type="button" data-industry-prev aria-label="Show previous industries" disabled><span aria-hidden="true">←</span></button>
+      <button class="industry-carousel-button" type="button" data-industry-next aria-label="Show next industries"><span aria-hidden="true">→</span></button>
+    </div>
+    <ul class="industry-previews" data-industry-track tabindex="0" aria-label="Industries served">
       <li><a class="industry-preview" href="industries.html#fashion"><img src="assets/home/industry-fashion.webp" alt="" width="880" height="720" loading="lazy" decoding="async"><span>Clothing, Fashion &amp; Lifestyle <span aria-hidden="true">↗</span></span></a></li>
       <li><a class="industry-preview" href="industries.html#grocery"><img src="assets/home/industry-grocery.webp" alt="" width="880" height="720" loading="lazy" decoding="async"><span>Grocery &amp; Supermarkets <span aria-hidden="true">↗</span></span></a></li>
       <li><a class="industry-preview" href="industries.html#cosmetics"><img src="assets/home/industry-cosmetics.webp" alt="" width="880" height="720" loading="lazy" decoding="async"><span>Cosmetics &amp; Accessories <span aria-hidden="true">↗</span></span></a></li>
