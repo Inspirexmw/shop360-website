@@ -17,6 +17,9 @@ Pexels licence: https://www.pexels.com/license/
 Pharmacy: David Trinks, https://unsplash.com/photos/FLntgQJNjD0
 Unsplash licence: https://unsplash.com/license
 
+The cosmetics, electronics, hardware, agriculture, sports and general merchandise
+category photos are generated illustrations of fictional scenes, not customers.
+
 On the shop360-website Vercel project, set RESEND_API_KEY to a sending-only Resend
 key and RESEND_FROM_EMAIL to a sender on a verified Resend domain (for example,
 Shop360 <no-reply@shop360.africa> once verified). Set them for Preview and/or
