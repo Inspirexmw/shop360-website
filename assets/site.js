@@ -113,3 +113,39 @@ if (workflow) {
   select(0);
   list.hidden = false;
 }
+
+
+/* Accessible controls for the homepage industries carousel. */
+const industryTrack = document.querySelector('[data-industry-track]');
+if (industryTrack) {
+  const previous = document.querySelector('[data-industry-prev]');
+  const next = document.querySelector('[data-industry-next]');
+  const cards = [...industryTrack.children];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const gapSize = () => parseFloat(getComputedStyle(industryTrack).columnGap) || 0;
+  const stepSize = () => {
+    const card = cards[0];
+    return card ? card.getBoundingClientRect().width + gapSize() : industryTrack.clientWidth;
+  };
+  function updateIndustryControls() {
+    const maxScroll = industryTrack.scrollWidth - industryTrack.clientWidth;
+    previous.disabled = industryTrack.scrollLeft <= 2;
+    next.disabled = industryTrack.scrollLeft >= maxScroll - 2;
+  }
+  function moveIndustries(direction) {
+    industryTrack.scrollBy({
+      left: direction * stepSize(),
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+    });
+  }
+  previous.addEventListener('click', () => moveIndustries(-1));
+  next.addEventListener('click', () => moveIndustries(1));
+  industryTrack.addEventListener('scroll', updateIndustryControls, {passive:true});
+  window.addEventListener('resize', updateIndustryControls);
+  industryTrack.addEventListener('keydown', event => {
+    if (event.target !== industryTrack) return;
+    if (event.key === 'ArrowRight') { event.preventDefault(); moveIndustries(1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); moveIndustries(-1); }
+  });
+  updateIndustryControls();
+}
