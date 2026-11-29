@@ -251,3 +251,12 @@ body{background:var(--paper)}
 @media (min-width: 551px) and (max-width: 760px){
   .industry-entry:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
 }
+
+/* Mobile header: keep a demo action available once the header button is hidden. */
+.nav-cta-mobile{display:none}
+@media(max-width:900px){
+  .nav-cta-mobile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border-radius:100px;font-weight:750;align-self:flex-start;text-decoration:none}
+  .nav-links .nav-cta-mobile,.nav-links .nav-cta-mobile:hover,.nav-links .nav-cta-mobile:focus-visible{background:var(--accent);color:var(--paper);text-decoration:none}
+  .home-page .nav-links .nav-cta-mobile,.home-page .nav-links .nav-cta-mobile:hover{background:#fff;color:#20182c}
+  .navigation-ready .nav-links.open .nav-cta-mobile{margin-top:6px}
+}
