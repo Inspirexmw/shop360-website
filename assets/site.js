@@ -17,34 +17,6 @@ if (menu && nav) {
 }
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
-const themeToggle = document.querySelector('[data-theme-toggle]');
-if (themeToggle) {
-  const root = document.documentElement;
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  const currentTheme = () => root.dataset.theme || (systemTheme.matches ? 'dark' : 'light');
-  function updateThemeControl() {
-    const dark = currentTheme() === 'dark';
-    themeToggle.setAttribute('aria-pressed', String(dark));
-    themeToggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-  }
-  themeToggle.addEventListener('click', () => {
-    const theme = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = theme;
-    try { localStorage.setItem('shop360-theme', theme); } catch { /* use the current page choice */ }
-    updateThemeControl();
-  });
-  systemTheme.addEventListener('change', updateThemeControl);
-  window.addEventListener('storage', event => {
-    if (event.key !== 'shop360-theme' && event.key !== null) return;
-    if (event.newValue === 'light' || event.newValue === 'dark') root.dataset.theme = event.newValue;
-    else delete root.dataset.theme;
-    updateThemeControl();
-  });
-  updateThemeControl();
-  themeToggle.hidden = false;
-}
-
-
 const form = document.querySelector('[data-demo-form]');
 if (form) {
   const button = form.querySelector('button[type="submit"]');
