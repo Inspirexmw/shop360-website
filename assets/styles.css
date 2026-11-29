@@ -260,3 +260,28 @@ body{background:var(--paper)}
   .home-page .nav-links .nav-cta-mobile,.home-page .nav-links .nav-cta-mobile:hover{background:#fff;color:#20182c}
   .navigation-ready .nav-links.open .nav-cta-mobile{margin-top:6px}
 }
+
+
+/* Homepage industries: one-row, swipeable carousel. */
+.home-industries .industry-carousel-controls{display:flex;justify-content:flex-end;gap:9px;margin:-22px 0 16px}
+.industry-carousel-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-size:21px;line-height:1;cursor:pointer;transition:background .2s ease,border-color .2s ease,opacity .2s ease}
+.industry-carousel-button:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}
+.industry-carousel-button:disabled{opacity:.35;cursor:not-allowed}
+.industry-carousel-button:focus-visible,.industry-previews:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.home-industries .industry-previews{display:flex;flex-wrap:nowrap;gap:clamp(12px,1.7vw,25px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:2px 2px 10px;scroll-behavior:smooth}
+.home-industries .industry-previews::-webkit-scrollbar{display:none}
+.home-industries .industry-previews>li{flex:0 0 calc((100% - 2 * clamp(12px,1.7vw,25px))/3);min-width:0;scroll-snap-align:start}
+.home-industries .industry-preview{height:100%}
+.home-industries .industry-preview img{height:auto;aspect-ratio:1.08}
+@media(max-width:760px){
+  .home-industries .industry-previews>li{flex-basis:calc((100% - clamp(12px,1.7vw,25px))/2)}
+}
+@media(max-width:550px){
+  .home-industries .industry-previews>li{flex-basis:88%}
+  .home-industries .industry-preview img{aspect-ratio:1.44}
+  .home-industries .industry-carousel-controls{margin-top:-12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-industries .industry-previews{scroll-behavior:auto}
+  .industry-carousel-button,.industry-preview img{transition:none}
+}
