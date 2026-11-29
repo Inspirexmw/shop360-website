@@ -126,6 +126,7 @@ body{background:var(--paper)}
 
 /* Home: the retailer first, then the tools. */
 .home-page .site-header{position:absolute;top:0;left:0;right:0;background:linear-gradient(#120e0cbd,transparent);color:#fff;border:0}
+.home-page .site-header .brand .logo-light{display:none}
 .home-page .site-header .brand .logo-dark{display:block}
 .home-page .nav-links,.home-page .nav-links a:hover,.home-page .nav-links a.active,.home-page .menu-toggle{color:#fff}
 .home-page .menu-toggle{border-color:#ffffff65}
