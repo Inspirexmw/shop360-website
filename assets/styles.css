@@ -272,3 +272,34 @@ body{background:var(--paper)}
   .home-industries .industry-previews{scroll-behavior:auto}
   .industry-carousel-button,.industry-preview img{transition:none}
 }
+
+/* Motion: entrance, scroll reveal and small hover responses. */
+@keyframes heroRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes heroDrift{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.home-hero .hero-media{overflow:hidden}
+.home-hero .hero-media img{animation:heroDrift 1.8s cubic-bezier(.2,.6,.2,1) both}
+.home-hero .hero-content>*,.page-hero .container>*,.industry-intro .editorial-heading>*{animation:heroRise .8s cubic-bezier(.2,.7,.2,1) both}
+.home-hero .hero-content>*:nth-child(1),.page-hero .container>*:nth-child(1),.industry-intro .editorial-heading>*:nth-child(1){animation-delay:.05s}
+.home-hero .hero-content>*:nth-child(2),.page-hero .container>*:nth-child(2),.industry-intro .editorial-heading>*:nth-child(2){animation-delay:.14s}
+.home-hero .hero-content>*:nth-child(3),.page-hero .container>*:nth-child(3),.industry-intro .editorial-heading>*:nth-child(3){animation-delay:.24s}
+.home-hero .hero-content>*:nth-child(4){animation-delay:.34s}
+.product-panel:not([hidden]),.workflow-panel:not([hidden]){animation:panelIn .5s cubic-bezier(.2,.7,.2,1) both}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal.revealed{opacity:1;transform:none}
+.btn-green:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(23,23,37,.16)}
+.text-link>span{display:inline-block;transition:transform .2s ease}
+.text-link:hover>span{transform:translateX(3px)}
+.nav-links a{transition:color .2s ease}
+.workflow-tabs button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.industry-preview img{transition:transform .55s cubic-bezier(.2,.6,.2,1)}
+.industry-preview>span>span{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+.industry-preview:hover>span>span{transform:translate(2px,-2px)}
+.product-image img{transition:transform .55s cubic-bezier(.2,.6,.2,1)}
+.product-image:hover img{transform:scale(1.02)}
+.site-footer a{transition:color .2s ease}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important;transition-delay:0s!important}
+}
+@media print{.reveal{opacity:1!important;transform:none!important}}

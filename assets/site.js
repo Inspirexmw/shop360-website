@@ -121,3 +121,47 @@ if (industryTrack) {
   });
   updateIndustryControls();
 }
+
+/* Motion: fade and rise content as it scrolls into view. */
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+if (!motionPreference.matches && 'IntersectionObserver' in window) {
+  const revealSelector = [
+    '.editorial-heading',
+    '.product-showcase',
+    '.industry-previews',
+    '.industry-tail',
+    '.feature-jumps',
+    '.feature-row',
+    '.section-head',
+    '.grid-3',
+    '.about-story',
+    '.industries-directory h2',
+    '.industries-directory .lead',
+    '.industry-entry',
+    '.industry-source-note',
+    '.contact-info',
+    '.form-card',
+    '.faq-list details',
+    '.cta-band',
+  ].join(',');
+  const revealTargets = [...document.querySelectorAll(revealSelector)];
+  const grouped = new Map();
+  revealTargets.forEach(el => {
+    const parent = el.parentElement;
+    if (!parent) return;
+    if (!grouped.has(parent)) {
+      grouped.set(parent, [...parent.children].filter(child => child.matches(revealSelector)));
+    }
+    const index = grouped.get(parent).indexOf(el);
+    if (index > 0) el.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 60}ms`);
+    el.classList.add('reveal');
+  });
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('revealed');
+      revealObserver.unobserve(entry.target);
+    });
+  }, {rootMargin: '0px 0px -6% 0px', threshold: 0.05});
+  revealTargets.forEach(el => revealObserver.observe(el));
+}
